@@ -1,0 +1,57 @@
+<div class="rounded-xl border border-gray-200 bg-white shadow-sm mb-8">
+  <div class="p-6 flex items-center justify-between">
+    <div>
+      <h1 class="text-2xl font-semibold text-gray-900"><%= @project.name %></h1>
+
+      <% if @project.active? %>
+        <span class="mt-2 inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium
+                     bg-green-50 text-green-700 ring-1 ring-green-600/20">
+          Active
+        </span>
+      <% else %>
+        <span class="mt-2 inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium
+                     bg-gray-50 text-gray-700 ring-1 ring-gray-600/20">
+          Inactive
+        </span>
+      <% end %>
+    </div>
+
+    <%= link_to edit_project_path(@project),
+      class: "text-gray-400 hover:text-gray-600" do %>
+      ✎
+    <% end %>
+  </div>
+</div>
+
+<div class="flex items-center justify-between mb-6">
+  <h2 class="text-xl font-semibold text-gray-800">Todos</h2>
+
+  <%= link_to "Add Todo", new_todo_path(project_id: @project.id),
+    class: "rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white
+            hover:bg-indigo-700 focus:outline-none focus:ring-2
+            focus:ring-indigo-500 focus:ring-offset-2 transition" %>
+</div>
+
+<div class="rounded-xl border border-gray-200 bg-white shadow-sm">
+  <ul class="divide-y divide-gray-200">
+    <% @project.todos.each do |todo| %>
+      <li class="px-6 py-4 hover:bg-gray-50 transition-colors">
+        <p class="text-sm font-medium text-gray-900">
+          <%= link_to todo.name, todo_path(todo), class: "hover:text-indigo-600" %>
+        </p>
+        <p class="text-sm text-gray-500"><%= truncate(todo.description, length: 80) %></p>
+      </li>
+    <% end %>
+  </ul>
+</div>
+
+<div class="mt-8 flex gap-4">
+  <%= link_to "Back to Projects", projects_path,
+    class: "rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium
+            text-gray-700 hover:bg-gray-50 transition" %>
+
+  <%= button_to "Delete Project", project_path(@project), method: :delete,
+    class: "rounded-md bg-red-600 px-4 py-2 text-sm font-medium text-white
+            hover:bg-red-700 transition",
+    data: { confirm: "Are you sure?" } %>
+</div>

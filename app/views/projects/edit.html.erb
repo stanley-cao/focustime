@@ -1,0 +1,18 @@
+<div class="md:grid md:grid-cols-3 md:gap-6">
+  <div>
+    <h1 class="text-3xl font-semibold tracking-tight text-gray-900">
+      <%= action_name == "new" ? "New Project" : "Edit Project" %>
+    </h1>
+    <p class="mt-1 text-sm text-gray-600">
+      <%= action_name == "new" ? "Create a new project to organize your todos." : "Update your project's details." %>
+    </p>
+  </div>
+
+  <div class="mt-6 md:col-span-2 md:mt-0">
+    <div class="rounded-xl border border-gray-200 bg-white shadow-sm">
+      <div class="p-6">
+        <%= render "form", project: @project %>
+      </div>
+    </div>
+  </div>
+</div>

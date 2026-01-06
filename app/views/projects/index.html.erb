@@ -1,0 +1,30 @@
+<div class="flex items-center justify-between mb-8">
+  <div>
+    <h1 class="text-3xl font-semibold tracking-tight text-gray-900">Projects</h1>
+    <p class="mt-1 text-sm text-gray-600">Organize your work into focused projects.</p>
+  </div>
+
+  <%= link_to "New Project", new_project_path,
+    class: "rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white
+            hover:bg-indigo-700 focus:outline-none focus:ring-2
+            focus:ring-indigo-500 focus:ring-offset-2 transition" %>
+</div>
+
+<div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+  <% @projects.each do |project| %>
+    <div class="rounded-xl border border-gray-200 bg-white shadow-sm hover:shadow-md transition-shadow">
+      <div class="p-6">
+        <h2 class="text-lg font-semibold text-gray-900">
+          <%= link_to project.name, project_path(project), class: "hover:text-indigo-600" %>
+        </h2>
+
+        <p class="mt-2 text-sm text-gray-600">
+          <%= project.todos.count %> <%= "Todo".pluralize(project.todos.count) %>
+        </p>
+
+        <%= link_to "View Project", project_path(project),
+          class: "mt-6 inline-block text-sm font-medium text-indigo-600 hover:text-indigo-800" %>
+      </div>
+    </div>
+  <% end %>
+</div>

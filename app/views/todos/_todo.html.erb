@@ -1,0 +1,73 @@
+<div id="<%= dom_id todo %>">
+  <div class="px-6 py-5 flex items-start justify-between gap-4">
+    <h3 class="min-w-0 text-lg font-semibold text-gray-900 flex items-center gap-2">
+      <% if todo.completed %>
+        <span class="flex h-5 w-5 items-center justify-center rounded-full bg-green-50 ring-1 ring-green-600/20">
+          <svg class="h-3.5 w-3.5 text-green-600" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+          </svg>
+        </span>
+      <% else %>
+        <span class="flex h-5 w-5 items-center justify-center rounded-full border border-gray-300 bg-white"></span>
+      <% end %>
+
+      <span class="truncate"><%= todo.name %></span>
+    </h3>
+
+    <div class="flex items-center gap-2 flex-shrink-0">
+      <% if todo.priority && todo.priority > 0 %>
+        <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium
+                     bg-yellow-50 text-yellow-800 ring-1 ring-yellow-600/20">
+          Priority: <%= todo.priority %>
+        </span>
+      <% end %>
+
+      <% if todo.completed %>
+        <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium
+                     bg-green-50 text-green-700 ring-1 ring-green-600/20">
+          Completed
+        </span>
+      <% else %>
+        <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium
+                     bg-gray-50 text-gray-700 ring-1 ring-gray-600/20">
+          In progress
+        </span>
+      <% end %>
+    </div>
+  </div>
+
+  <!-- No inner borders / no separators: just alternating backgrounds -->
+  <dl>
+    <div class="bg-gray-50 px-6 py-5 sm:grid sm:grid-cols-3 sm:gap-4">
+      <dt class="text-sm font-medium text-gray-500">Description</dt>
+      <dd class="mt-1 text-sm text-gray-700 sm:col-span-2 sm:mt-0">
+        <%= todo.description.present? ? todo.description : "No description provided." %>
+      </dd>
+    </div>
+
+    <div class="bg-white px-6 py-5 sm:grid sm:grid-cols-3 sm:gap-4">
+      <dt class="text-sm font-medium text-gray-500">Project</dt>
+      <dd class="mt-1 text-sm sm:col-span-2 sm:mt-0">
+        <%= link_to todo.project.name, project_path(todo.project),
+            class: "font-medium text-indigo-600 hover:text-indigo-800" %>
+      </dd>
+    </div>
+
+    <div class="bg-gray-50 px-6 py-5 sm:grid sm:grid-cols-3 sm:gap-4">
+      <dt class="text-sm font-medium text-gray-500">Status</dt>
+      <dd class="mt-1 text-sm sm:col-span-2 sm:mt-0">
+        <% if todo.completed %>
+          <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium
+                       bg-green-50 text-green-700 ring-1 ring-green-600/20">
+            Completed
+          </span>
+        <% else %>
+          <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium
+                       bg-gray-50 text-gray-700 ring-1 ring-gray-600/20">
+            In progress
+          </span>
+        <% end %>
+      </dd>
+    </div>
+  </dl>
+</div>
